@@ -45,6 +45,11 @@ export function WeekRuler({ cm, dotColor, lineColor, textColor, dotStroke, value
   const x = X_START + (clamped / MAX_CM) * (X_END - X_START)
   const label = clamped < 1 ? `${nf(clamped, 2)}cm` : clamped < 10 ? `${nf(clamped, 1)}cm` : `${Math.round(clamped)}cm`
 
+  // Near either end a centred label would run past the edge ("51cn"), so pin it inside.
+  const EDGE = 20
+  const labelAnchor = x > RULER_VB_W - EDGE ? 'end' : x < EDGE ? 'start' : 'middle'
+  const labelX = labelAnchor === 'end' ? RULER_VB_W - 2 : labelAnchor === 'start' ? 2 : x
+
   const tickXs = Array.from({ length: TICKS }, (_, i) => X_START + (i / (TICKS - 1)) * (X_END - X_START))
 
   return (
@@ -60,13 +65,13 @@ export function WeekRuler({ cm, dotColor, lineColor, textColor, dotStroke, value
         <Circle cx={x} cy={22} r={8} fill={dotColor} stroke={dotStroke} strokeWidth={2} />
         {/* Value label above dot */}
         <SvgText
-          x={x}
+          x={labelX}
           y={12}
           fontFamily={valFont}
           fontSize={11}
           fontWeight="700"
           fill={textColor}
-          textAnchor="middle"
+          textAnchor={labelAnchor}
         >
           {label}
         </SvgText>
