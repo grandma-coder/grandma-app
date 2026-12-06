@@ -883,13 +883,14 @@ export function usePregnancyWeightHistory(userId: string, limit = 10) {
         .select('log_date, value')
         .eq('user_id', userId)
         .eq('log_type', 'weight')
-        .order('log_date', { ascending: true })
+        // Newest first so the limit keeps the latest weights, then back to oldest → newest.
+        .order('log_date', { ascending: false })
         .limit(limit)
       if (error) throw error
       return (data ?? []).map(r => ({
         date: r.log_date,
         weight: parseFloat(r.value ?? '0'),
-      })).filter(r => !isNaN(r.weight))
+      })).filter(r => !isNaN(r.weight)).reverse()
     },
     enabled: !!userId,
   })
