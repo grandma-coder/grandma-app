@@ -21,6 +21,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { supabase } from '../../lib/supabase'
 import { getWeekData } from '../../lib/pregnancyData'
 import { getWeekStat } from '../../lib/weekStats'
+import { ringWeek } from '../../lib/pregnancyWeeks'
 import { toDateStr } from '../../lib/cycleLogic'
 import { useTranslation } from '../../lib/i18n'
 import { useTheme, useDiffuseTheme, getDiffuseAccent, getModeField, getModeColorSoft, diffuseFont } from '../../constants/theme'
@@ -258,7 +259,10 @@ interface Props {
 }
 
 // ─── Component ───────────────────────────────────────────────────────────────
-export function PregnancyJourneyRing({ weekNumber, dueDate }: Props) {
+export function PregnancyJourneyRing({ weekNumber: realWeek, dueDate }: Props) {
+  // The ring has 40 dots; past the due date it stays on 40 (see ringWeek).
+  const weekNumber = ringWeek(realWeek)
+  const pastDue = realWeek > weekNumber
   const { font, colors } = useTheme()
   const diffuse = useIsDiffuse()
   const dt = useDiffuseTheme()
@@ -328,7 +332,7 @@ export function PregnancyJourneyRing({ weekNumber, dueDate }: Props) {
   }
 
   const { data: weekLogs = [], refetch: refetchWeekLogs } = useQuery({
-    queryKey: ['pregnancy-week-logs', userId, selectedWeek, dueDate, weekNumber],
+    queryKey: ['pregnancy-week-logs', userId, selectedWeek, dueDate, realWeek],
     queryFn: async (): Promise<WeekLog[]> => {
       if (!userId) return []
       let start: string
@@ -336,7 +340,8 @@ export function PregnancyJourneyRing({ weekNumber, dueDate }: Props) {
       if (dueDate) {
         const range = getWeekDateRange(dueDate, selectedWeek)
         start = range.start
-        end = range.end
+        // Past the due date the last dot covers week 40 through today.
+        end = pastDue && selectedWeek === weekNumber ? toDateStr(new Date()) : range.end
       } else {
         // No due date set — fall back to a 7-day window ending today for the
         // current week, and show nothing for other selected weeks since we

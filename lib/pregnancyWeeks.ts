@@ -90,3 +90,11 @@ export function pregnancyWeekStart(
   if (week < 1 || week > 42) return null
   return { week, trimesterStart: week === 14 ? 2 : week === 28 ? 3 : null }
 }
+
+/**
+ * Week shown on 40-step week rings. Past the due date (41–42) the ring holds at
+ * 40 — a 40-dot ring rotated for week 41 wraps around to week 1.
+ */
+export function ringWeek(week: number): number {
+  return Math.min(40, Math.max(1, Math.round(week)))
+}
