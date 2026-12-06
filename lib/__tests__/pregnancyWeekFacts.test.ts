@@ -106,4 +106,15 @@ describe('buildPregnancyWeekFacts', () => {
     expect(keys).not.toContain('score')
     expect(JSON.stringify(f)).not.toMatch(/thriving|needs care|needs attention|excellent|poor|normal/i)
   })
+
+  it('counts weight and kick logs as logged days, outside the five areas', () => {
+    const f = buildPregnancyWeekFacts({
+      ...empty,
+      sleep: [{ date: '2026-11-01', hours: 7 }],
+      otherLogDates: ['2026-10-20', '2026-11-01', '2026-11-02', '2026-11-02'],
+    })
+    expect(f.daysLogged).toBe(2)
+    expect(f.logCount).toBe(4)
+    expect(f.areasLogged).toBe(1)
+  })
 })

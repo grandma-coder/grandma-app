@@ -18,6 +18,9 @@ export interface PregnancyWeekInput {
   nutrition: {
     dates: string[]; iron: boolean[]; folic: boolean[]; protein: boolean[]; calcium: boolean[]
   } | null | undefined
+  /** Dates of logs outside the five areas (weight, kicks). They count as logged
+   *  days and entries, but not as an area. */
+  otherLogDates?: string[]
   /** Window length in days, ending today. Default 7. */
   days?: number
   /** Injected for tests. Default `new Date()`. */
@@ -27,7 +30,7 @@ export interface PregnancyWeekInput {
 export interface PregnancyWeekFacts {
   /** Window length in days (the "of N days" denominator). */
   days: number
-  /** Total entries across the five areas (nutrition counts tagged days). */
+  /** Total entries across the five areas (nutrition counts tagged days) plus other logs. */
   logCount: number
   /** Distinct days with at least one log in any area. */
   daysLogged: number
@@ -125,7 +128,12 @@ export function buildPregnancyWeekFacts(input: PregnancyWeekInput): PregnancyWee
   }
   const nutrition = nutritionDays > 0 ? { days: nutritionDays } : null
 
+  // Weight, kicks — "days with a log" must agree with the logs shown beside it.
+  const otherDates = (input.otherLogDates ?? []).filter(inWindow)
+  otherDates.forEach((d) => allDates.add(d))
+
   const logCount = sleepRows.length + moodRows.length + waterRows.length + moveRows.length + nutritionDays
+    + otherDates.length
   const areasLogged = [sleep, mood, water, movement, nutrition].filter(Boolean).length
 
   return {

@@ -624,7 +624,9 @@ export function PregnancyAnalytics({ onExamsPress }: PregnancyAnalyticsProps = {
   const weekFacts = useMemo(() => buildPregnancyWeekFacts({
     sleep: sleepHistory, moods: moodTrend, water: hydrationHistory,
     exercise: exerciseHistory, nutrition: nutritionMatrix, days: Math.min(7, windowDays),
-  }), [sleepHistory, moodTrend, hydrationHistory, exerciseHistory, nutritionMatrix, windowDays])
+    otherLogDates: [...weightHistory.map((w) => w.date), ...kickSessions.map((k) => k.date)],
+  }), [sleepHistory, moodTrend, hydrationHistory, exerciseHistory, nutritionMatrix, windowDays,
+    weightHistory, kickSessions])
 
   // Light: Grandma's weekly note — pure rules over the logs already loaded here.
   const notesLetter = useMemo(() => (diffuse ? null : buildPregnancyNote({
