@@ -92,6 +92,16 @@ describe('looksUntranslated', () => {
     expect(looksUntranslated('I agree to the terms.', 'Eu concordo com os termos.')).toBe(false)
     expect(looksUntranslated('Grandma', 'Grandma')).toBe(false)
   })
+  it('catches upper-case labels left in English', () => {
+    expect(looksUntranslated('FERTILE WINDOW', 'FERTILE WINDOW')).toBe(true)
+    expect(looksUntranslated('MOOD', 'MOOD')).toBe(true)
+    expect(looksUntranslated('Fertile Window', 'Fertile Window')).toBe(true)
+  })
+  it('accepts acronyms and words that are the same in the language', () => {
+    expect(looksUntranslated('BBT', 'BBT')).toBe(false)
+    expect(looksUntranslated('TOTAL', 'TOTAL')).toBe(false)
+    expect(looksUntranslated('Okay', 'Okay')).toBe(false)
+  })
 })
 
 describe('diffSet retranslates English left in a locale', () => {

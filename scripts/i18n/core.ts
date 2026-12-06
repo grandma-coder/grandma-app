@@ -22,14 +22,20 @@ export function diffSet(
   return { todo, removed }
 }
 
-/** Strings that may legitimately read the same as English (brand, acronyms, "OK"). */
-export const SAME_OK = /^(OK|Grandma|grandma\.app|[A-Z0-9 .+\-/:%°]{1,12})$/
+/**
+ * Strings that may legitimately read the same as English: brand, short acronyms (BBT, LH),
+ * words spelled the same in the active languages, and dev-only labels.
+ */
+export const SAME_OK = /^(OK|Grandma|grandma\.app|TOTAL|PRENATAL|DEV MODE|PANEL|EXIT|Braxton Hicks|[A-Z0-9.+\-/:%°]{1,3})$/
 
 const plainQuotes = (s: string) => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').trim()
 
 /** A translated value that is still the English sentence (quote style ignored). */
 export function looksUntranslated(english: string, translated: string): boolean {
-  return plainQuotes(english) === plainQuotes(translated) && /[A-Za-z]{3,}\s[a-z]{3,}/.test(english) && !SAME_OK.test(english)
+  if (plainQuotes(english) !== plainQuotes(translated) || SAME_OK.test(english)) return false
+  // Two real words in any case ("Fertile window", "FERTILE WINDOW"), or a one-word
+  // upper-case label ("MOOD") — a mixed-case single word ("Okay") may be shared.
+  return /[A-Za-z]{3,}\s[A-Za-z]{3,}/.test(english) || /^[A-Z]{4,}$/.test(english)
 }
 
 export function paramsOf(s: string): string {
