@@ -115,6 +115,7 @@ function BabyHeroCarousel({ currentWeek, daysToGo, onPressWeek }: BabyHeroCarous
         <View style={{ width: SCREEN_W, paddingHorizontal: 20 }}>
           <WeekCard
             week={item.week}
+            displayWeek={isCurrent ? Math.max(item.week, currentWeek) : item.week}
             daysLabel={daysLabel}
             width={SCREEN_W - 40}
             onPress={() => onPressWeek(item.week)}

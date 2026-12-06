@@ -98,12 +98,14 @@ function articleFor(name: string): 'a' | 'an' {
 
 interface WeekCardProps {
   week: number
+  /** Week shown in the label when it differs from the data week (41–42: past the due date, week-40 data). */
+  displayWeek?: number
   daysLabel?: string
   onPress?: () => void
   width: number
 }
 
-export function WeekCard({ week, daysLabel, onPress, width }: WeekCardProps) {
+export function WeekCard({ week, displayWeek, daysLabel, onPress, width }: WeekCardProps) {
   const { t } = useTranslation()
   const diffuse = useIsDiffuse()
   const dt = useDiffuseTheme()
@@ -118,7 +120,7 @@ export function WeekCard({ week, daysLabel, onPress, width }: WeekCardProps) {
   }
   const tri = getTrimester(week)
   const cm = stat.cm > 0 ? stat.cm : parseCm(data.babyLength)
-  const weekStr = String(week).padStart(2, '0')
+  const weekStr = String(displayWeek ?? week).padStart(2, '0')
   // Size name in the app language (static per-week keys), and the English article only in English.
   const language = useLanguageStore((st) => st.language)
   const sizeKey = `preg_size_w${Math.min(40, Math.max(1, week))}` as TranslationKey
