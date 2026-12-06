@@ -13,6 +13,7 @@
  * previously collected but never shown. Intercourse is TTC-only.
  */
 
+import { formatDayRange } from '../../lib/dateRange'
 import { numLoc } from '../../lib/kpLocale'
 import { useState, useMemo, useEffect, useRef } from 'react'
 import { View, Text, ScrollView, StyleSheet, Pressable, Dimensions } from 'react-native'
@@ -200,7 +201,7 @@ export function CycleAnalytics() {
   const avgLabel = history?.avg != null ? String(history.avg) : '—'
   const regWord = regularityWord(regularity?.percent)
   const regularLabel = regWord ? t(regularityWordKey(regWord)) : '—'
-  const pmsLabel = pms?.avgDays != null ? String(pms.avgDays) : '—'
+  const pmsLabel = pms?.avgDays != null ? numLoc(pms.avgDays, 1) : '—'
   const moodW = moodWord(mood?.avgScore)
   const moodLabel = moodW ? t(moodWordKey(moodW)) : '—'
   const fertileLabel = formatFertile(fertile?.current)
@@ -910,14 +911,7 @@ function RecentCyclesCard({
 
 function formatFertile(current: { start: string; end: string } | null | undefined): string {
   if (!current) return '—'
-  const s = new Date(current.start + 'T00:00:00')
-  const e = new Date(current.end + 'T00:00:00')
-  const sMonth = s.toLocaleDateString(appIntlLocale(), { month: 'short' })
-  const eMonth = e.toLocaleDateString(appIntlLocale(), { month: 'short' })
-  if (sMonth === eMonth) {
-    return `${sMonth} ${s.getDate()}–${e.getDate()}`
-  }
-  return `${sMonth} ${s.getDate()} – ${eMonth} ${e.getDate()}`
+  return formatDayRange(new Date(current.start + 'T00:00:00'), new Date(current.end + 'T00:00:00'), appIntlLocale())
 }
 
 const styles = StyleSheet.create({
