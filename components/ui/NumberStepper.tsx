@@ -8,6 +8,7 @@
  * cream-paper sticker buttons (current) and hairline pill buttons (Diffuse).
  */
 
+import { numLoc } from '../../lib/kpLocale'
 import { useEffect, useRef, useState } from 'react'
 import { View, Text, Pressable, TextInput, StyleSheet } from 'react-native'
 import { Minus, Plus } from 'lucide-react-native'
@@ -105,7 +106,8 @@ export function NumberStepper({
     setEditing(false)
   }
 
-  const display = places > 0 ? value.toFixed(places) : String(value)
+  // In the app language: "61,9" in pt-BR / es (the draft parser already accepts a comma).
+  const display = numLoc(value, places, places)
   const atMin = value <= min
   const atMax = value >= max
 

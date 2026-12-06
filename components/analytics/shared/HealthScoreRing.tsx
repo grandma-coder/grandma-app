@@ -9,6 +9,7 @@
  *  - Continuous gentle radial breathing (±1.5px, 4s sine) on the chips.
  */
 
+import { numLoc } from '../../../lib/kpLocale'
 import { useEffect } from 'react'
 import { View, Text, Pressable, StyleSheet, TextInput } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
@@ -197,10 +198,12 @@ export function HealthScoreRing({
   const chipStyles = [cs0, cs1, cs2, cs3, cs4, cs5]
 
   // ─── Center score animated props + style ─────────────────────────────────
+  // Decimal mark of the app language, read on the JS thread (the worklet can't call Intl).
+  const decimalMark = numLoc(1.5, 1, 1).charAt(1)
   const scoreTextProps = useAnimatedProps(() => {
     const v = scoreV.value
     // 1 decimal by default so the running digits feel alive; counts pass 0.
-    const txt = decimals > 0 ? v.toFixed(decimals) : String(Math.round(v))
+    const txt = decimals > 0 ? v.toFixed(decimals).replace('.', decimalMark) : String(Math.round(v))
     return { text: txt, defaultValue: txt } as any
   })
   const scoreContainerStyle = useAnimatedStyle(() => ({
