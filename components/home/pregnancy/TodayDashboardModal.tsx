@@ -137,7 +137,7 @@ export function TodayDashboardModal({ visible, onClose, todayLogs, weekNumber, u
       visible={visible}
       title={t('pregnancy_todayDashboard')}
       onClose={onClose}
-      chip={`Week ${weekNumber}`}
+      chip={t('kp_pa_weekN', { n: weekNumber })}
       chipColor={diffuse ? undefined : stickers.lilac}
       sticker={diffuse ? undefined : 'bars'}
     >
@@ -368,7 +368,7 @@ function CalmBody(p: {
         <View style={styles.moodRow}>
           <SiteSticker name={p.moodKey ? (MOOD_STICKER[p.moodKey] ?? 'face2') : 'face2'} size={64} cut />
           <View style={{ flex: 1 }}>
-            <Text style={[styles.hero, { color: ink, fontFamily: font.displayBold }]} numberOfLines={1}>
+            <Text style={[styles.hero, { color: ink, fontFamily: font.displayBold }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>
               {p.moodKey ? (MOOD_LABELS[p.moodKey] ?? p.moodKey) : t('pregnancy_dashboard_notLoggedYet')}
             </Text>
             <Text style={[styles.rowSub, { color: ink2, fontFamily: font.body }]}>

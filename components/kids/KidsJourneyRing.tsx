@@ -264,7 +264,7 @@ export function KidsJourneyRing({ weekAge, childName, leaps = GROWTH_LEAPS }: Pr
     : selectedState === 'past' ? '#BDD48C'
     : col + '33'
 
-  const weekRangeLabel = `Week ${Math.max(1, selectedLeap.week - 1)}–${selectedLeap.week + 1}`
+  const weekRangeLabel = t('kp_pa_weekN', { n: `${Math.max(1, selectedLeap.week - 1)}–${selectedLeap.week + 1}` })
 
   return (
     <View style={styles.container}>
