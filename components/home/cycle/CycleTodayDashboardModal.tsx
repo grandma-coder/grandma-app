@@ -125,7 +125,7 @@ export function CycleTodayDashboardModal({ visible, onClose, phase, userId, date
     positive: t('cycleDash_lh_positive'), peak: t('cycleDash_lh_peak'),
   }
   const PERIOD_LABEL: Record<string, string> = {
-    light: t('cycleDash_period_light'), medium: t('cycleDash_period_medium'), heavy: t('cycleDash_period_heavy'),
+    light: t('cycleLogForm_flow_light'), medium: t('cycleLogForm_flow_medium'), heavy: t('cycleLogForm_flow_heavy'),
   }
   const MOOD_LABEL: Record<string, string> = {
     low: t('cycleDash_mood_low'), down: t('cycleDash_mood_down'), okay: t('cycleDash_mood_okay'),
