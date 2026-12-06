@@ -9,6 +9,7 @@
  * period date (see CycleHome + getCycleInfo), so an empty log day is a
  * valid, honest state.
  */
+import { logProgress } from '../../../lib/cycleLogProgress'
 import { numLoc } from '../../../lib/kpLocale'
 import { CYCLE_LOG_STICKER, CYCLE_MOOD_STICKER } from '../../../lib/logStickers'
 import { useEffect, useMemo, useState } from 'react'
@@ -309,13 +310,7 @@ export function CycleTodaySummaryCard({ phase, bare = false, date, onLoggingActi
     .map((k) => chipByKey.get(k))
     .filter((c): c is (typeof chips)[number] => !!c)
 
-  const completed =
-    (moodMeta ? 1 : 0) +
-    (bbtValue ? 1 : 0) +
-    (lhValue ? 1 : 0) +
-    (cmValue ? 1 : 0) +
-    (symptoms.length > 0 ? 1 : 0)
-  const totalTrackable = 5
+  const { done: completed, total: totalTrackable } = logProgress(visibleChips)
 
   // Title reads as an explicit call to log for the chosen day — "Log for today"
   // when it's today, otherwise "Log for Thu, Jul 24". This is the primary,
@@ -329,7 +324,7 @@ export function CycleTodaySummaryCard({ phase, bare = false, date, onLoggingActi
       })
 
   const summaryHint =
-    completed === totalTrackable
+    completed === totalTrackable && totalTrackable > 0
       ? t('cycleLog_hint')
       : completed >= 1
         ? `${t('cyc_summary_logged', { done: completed, total: totalTrackable })} · ${t('cycleLog_hint')}`
@@ -453,7 +448,7 @@ export function CycleTodaySummaryCard({ phase, bare = false, date, onLoggingActi
           style={[
             styles.progressFill,
             {
-              width: `${(completed / totalTrackable) * 100}%`,
+              width: `${totalTrackable ? (completed / totalTrackable) * 100 : 0}%`,
               backgroundColor: completed === totalTrackable ? stickers.green : (diffuse ? dt.colors.ink3 : colors.textMuted),
             },
           ]}
