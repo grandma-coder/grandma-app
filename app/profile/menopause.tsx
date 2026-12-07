@@ -113,7 +113,6 @@ export default function MenopauseSettingsScreen() {
             placeholder={t('meno_ob_last_skip')}
             modalTitle={t('meno_ob_last_q')}
             maximumDate={new Date()}
-            accentColor={colors.text}
           />
         </View>
         {lastPeriod ? (
