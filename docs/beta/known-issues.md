@@ -30,6 +30,8 @@ abrir de novo. Atualizar a cada build.
 | Onboarding da menopausa | Perguntas de sintomas e terapia hormonal (TRH) não são salvas nem usadas, embora a tela diga que "ajuda a personalizar" | Decisão: salvar (sintomas como primeiros registros) ou remover as 2 telas |
 | Onboarding da gravidez | Humor do primeiro dia "calma", "cansada" ou "enjoada" não aparece selecionado ao editar o registro (o formulário só tem 5 humores) | Cosmético; calendário já mostra certo |
 | Onboarding do ciclo | O registro de menstruação criado no onboarding guarda a duração no campo de fluxo; ao editar, nenhum fluxo aparece selecionado | Cosmético |
+| Menopausa (termos) | O mesmo sintoma aparece como "Calorão" (atalho e widget), "Ondas de calor" (registro e Notas) e "Fogachos" (relatório para o médico) | Decisão de produto: unificar ou manter "Fogachos" só no relatório |
+| Relatório para o médico | Em builds sem o módulo de PDF, o aviso diz "o resumo acima já está pronto", mas a tela não mostra resumo | Só builds antigos; o TestFlight atual tem o módulo |
 
 ## Widgets e atalhos (build 19)
 
@@ -58,6 +60,13 @@ abrir de novo. Atualizar a cada build.
 - Onboarding de filhos com foto-ícone dava tela vermelha; médias de sono/comida dividiam por 7 dias mesmo com 1 registro.
 - Passos "parceiro/cuidadora" no onboarding de filhos e gravidez prometiam convite e só guardavam o nome (removidos).
 - Ajustes mostrava "Dia 4 · Menstruação" quando a home dizia "3 dias de atraso".
+- Ciclo: humor com palavras diferentes em cada tela; fluxo do dia com nome diferente do registrado; "N de M registrados" contando sinais escondidos.
+- Ciclo (Notas): rótulos em inglês em maiúsculas; janela fértil e TPM com formato de data/número em inglês.
+- Gravidez após a data prevista: cartão da semana, anel da jornada (mostrava "semana 1 · concluído") e régua cortada.
+- Gravidez (Notas): "0 de 7 dias com registro" logo abaixo de um peso registrado hoje; gráfico de peso pegava os registros mais antigos.
+- Gravidez (perfil): roda do peso abria em 35 kg (Salvar gravava 35 kg) e mostrava "61.5" com ponto.
+- Menopausa (Ajustes): ícone da data da última menstruação aparecia como uma bola preta; botão de fechar do seletor de data saía da tela.
+- Números com ponto decimal em PT/ES (seletores numéricos, anel de pontuação).
 - Data prevista do parto aceitava até 304 dias (máx. agora 280).
 - Espanhol: "viaje"/"proveedor" → "etapa"/"médico"; 19 textos PT/ES com barras invertidas ou em inglês.
 - Escolhas quebrando palavra no meio em iPhone pequeno ("Tranquil-a").
