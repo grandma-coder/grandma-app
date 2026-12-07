@@ -60,6 +60,7 @@ import { PaperCard } from '../../components/ui/PaperCard'
 import { PillButton } from '../../components/ui/PillButton'
 import { PaperAlert } from '../../components/ui/PaperAlert'
 import { dateLoc, numLoc } from '../../lib/kpLocale'
+import { wheelIndex } from '../../lib/wheelIndex'
 import { AfterTransition } from '../../components/ui/AfterTransition'
 import { SheetModal } from '../../components/ui/SheetModal'
 import { BabyArrivedSheet } from '../../components/journey/BabyArrivedSheet'
@@ -607,21 +608,27 @@ const WHEEL_ITEM_HEIGHT = 44
 const WHEEL_VISIBLE = 5
 const WHEEL_PAD = ((WHEEL_VISIBLE - 1) / 2) * WHEEL_ITEM_HEIGHT
 
+/** Numeric options are stored with a dot ("61.5"); show them with the language's decimal mark. */
+function wheelLabel(opt: string): string {
+  if (!/^\d+(\.\d+)?$/.test(opt)) return opt
+  const places = opt.split('.')[1]?.length ?? 0
+  return numLoc(parseFloat(opt), places, places)
+}
+
 function WheelSheet({ visible, label, value, options, unit, onSave, onClose }: WheelSheetProps) {
   const { colors, font, isDark, stickers: st, diffuse } = usePregTheme()
   const paper = diffuse ? colors.surface : colors.bg
   const paperBorder = colors.border
   const { t } = useTranslation()
-  const initialIndex = Math.max(0, options.indexOf(value))
-  const [selected, setSelected] = useState(initialIndex >= 0 ? initialIndex : 0)
+  const [selected, setSelected] = useState(() => wheelIndex(options, value))
   const scrollRef = useRef<ScrollView>(null)
 
   useEffect(() => {
     if (!visible) return
-    const idx = Math.max(0, options.indexOf(value))
-    setSelected(idx >= 0 ? idx : 0)
+    const idx = wheelIndex(options, value)
+    setSelected(idx)
     requestAnimationFrame(() => {
-      scrollRef.current?.scrollTo({ y: (idx >= 0 ? idx : 0) * WHEEL_ITEM_HEIGHT, animated: false })
+      scrollRef.current?.scrollTo({ y: idx * WHEEL_ITEM_HEIGHT, animated: false })
     })
   }, [visible, value, options])
 
@@ -669,7 +676,7 @@ function WheelSheet({ visible, label, value, options, unit, onSave, onClose }: W
                   fontFamily: active ? (diffuse ? font.bodySemiBold : font.bodyBold) : font.body,
                 }}
               >
-                {opt}{unit ? ` ${unit}` : ''}
+                {wheelLabel(opt)}{unit ? ` ${unit}` : ''}
               </Text>
             </View>
           )
