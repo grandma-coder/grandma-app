@@ -26,7 +26,7 @@ import DateTimePicker, {
   DateTimePickerEvent,
 } from '@react-native-community/datetimepicker'
 import { X, Calendar } from 'lucide-react-native'
-import { useTheme, brand, font, useDiffuseTheme, diffuseFont } from '../../constants/theme'
+import { useTheme, brand, font, useDiffuseTheme, diffuseFont, getModeColor, getModeColorSoft } from '../../constants/theme'
 import { useModeStore } from '../../store/useModeStore'
 import { Star as StarSticker } from './Stickers'
 import { useIsDiffuse } from './diffuse/DiffuseKit'
@@ -95,6 +95,8 @@ function modeAccent(mode: string, isDark: boolean): { fill: string; soft: string
     return { fill: isDark ? '#EFA2C2' : brand.prePregnancy, soft: '#F7CFDD' }
   if (mode === 'pregnancy')
     return { fill: isDark ? '#C4B5EF' : brand.pregnancy, soft: '#DCD2F2' }
+  if (mode === 'menopause')
+    return { fill: getModeColor('menopause', isDark), soft: getModeColorSoft('menopause', isDark) }
   return { fill: isDark ? '#A5C9F0' : brand.kids, soft: '#CFE0F0' }
 }
 
@@ -479,6 +481,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   title: {
+    // Long titles (e.g. PT "Quando começou sua última menstruação?") wrap
+    // instead of pushing the close button off screen.
+    flex: 1,
+    marginRight: 12,
     fontSize: 24,
     letterSpacing: -0.5,
     fontFamily: font.display,
